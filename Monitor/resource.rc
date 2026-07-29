@@ -1,0 +1,33 @@
+#include "windows.h"
+#include "resource.h"
+
+// Definição do Menu
+IDR_MENU1 MENU
+BEGIN
+POPUP "Ficheiro"
+BEGIN
+MENUITEM "Configuração", ID_FICHEIRO_CONFIGURACAO
+MENUITEM "Acerca", ID_FICHEIRO_ACERCA
+MENUITEM SEPARATOR
+MENUITEM "Sair", ID_FICHEIRO_SAIR
+END
+END
+
+// Definição da DialogBox de Configuração
+IDD_CONFIG_BOX DIALOGEX 0, 0, 200, 120
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Configurações de Visualização"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+LTEXT           "Máximo de Alertas:", IDC_STATIC, 10, 10, 70, 8
+EDITTEXT        IDC_MAX_ALERTAS, 90, 8, 90, 14, ES_AUTOHSCROLL | ES_NUMBER
+
+LTEXT           "Nome SHM:", IDC_STATIC, 10, 30, 70, 8
+EDITTEXT        IDC_SHM_NAME, 90, 28, 90, 14, ES_AUTOHSCROLL
+
+LTEXT           "Nome Sincronização:", IDC_STATIC, 10, 50, 75, 8
+EDITTEXT        IDC_SYNC_NAME, 90, 48, 90, 14, ES_AUTOHSCROLL
+
+DEFPUSHBUTTON   "OK", IDOK, 45, 90, 50, 14
+PUSHBUTTON      "Cancelar", IDCANCEL, 105, 90, 50, 14
+END
